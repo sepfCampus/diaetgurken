@@ -1,0 +1,27 @@
+stages:
+  - build
+
+backend_build:
+  stage: build
+  tags:
+    - windows-local
+  variables:
+    DATABASE_URL: "postgresql://build:build@localhost:5432/build"
+    PUPPETEER_SKIP_DOWNLOAD: "true"
+  script:
+    - cd backend
+    - npm ci
+    - npx prisma generate
+
+frontend_build:
+  stage: build
+  tags:
+    - windows-local
+  script:
+    - cd frontend/app
+    - flutter pub get
+    - flutter build web
+  artifacts:
+    paths:
+      - frontend/app/build/web/
+    expire_in: 1 week
