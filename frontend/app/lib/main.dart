@@ -105,8 +105,13 @@ class MainApp extends StatelessWidget
   @override
   Widget build(BuildContext context)
   {
+    const apiBaseUrl = String.fromEnvironment(
+      'API_BASE_URL',
+      defaultValue: 'http://localhost:3000/api',
+    );
+
     final sessionStore = MemorySessionStore();
-    final apiClient = SessionApiClient( baseUrl: 'http://localhost:3000/api', sessionStore: sessionStore);
+    final apiClient = SessionApiClient(baseUrl: apiBaseUrl, sessionStore: sessionStore);
 
     final userService = UserService(UserHttpDao(apiClient: apiClient, sessionStore: sessionStore), EntityVoConverterHttpUtil());
     final settingsService = SettingsService(SettingsHttpDao(apiClient: apiClient), EntityVoConverterHttpUtil());
