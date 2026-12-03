@@ -1,0 +1,49 @@
+name: diaetgurken-demo
+
+# Private demonstration deployment. Open the web UI through an SSH port forward.
+services:
+  postgres:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: diaetgurken
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.demo}
+      POSTGRES_DB: diaetgurken
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U diaetgurken -d diaetgurken"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://diaetgurken:${POSTGRES_PASSWORD}@postgres:5432/diaetgurken?schema=public
+      NODE_ENV: development
+      PORT: 3000
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET in .env.demo}
+      LLM_PROVIDER: ${LLM_PROVIDER:-mock}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      OLLAMA_TIMEOUT_MS: ${OLLAMA_TIMEOUT_MS:-120000}
+    command: sh -c "npx prisma migrate deploy && npm start"
+
+  web:
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "127.0.0.1:8080:80"
+    volumes:
+      - ./frontend/app/build/web:/usr/share/nginx/html:ro
+      - ./deploy/nginx.demo.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  postgres_data:
