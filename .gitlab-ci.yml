@@ -1,5 +1,6 @@
 stages:
   - build
+  - verify
 
 backend_build:
   stage: build
@@ -25,3 +26,17 @@ frontend_build:
     paths:
       - frontend/app/build/web/
     expire_in: 1 week
+
+vm_smoke:
+  stage: verify
+  tags:
+    - linux-deploy
+  needs: []
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "feature/llm-summary-phase1"'
+      when: manual
+      allow_failure: true
+    - when: never
+  script:
+    - hostname
+    - curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8080/api/health
