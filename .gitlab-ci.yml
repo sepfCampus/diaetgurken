@@ -1,6 +1,7 @@
 stages:
   - build
   - verify
+  - deploy
 
 backend_build:
   stage: build
@@ -21,7 +22,7 @@ frontend_build:
   script:
     - cd frontend/app
     - flutter pub get
-    - flutter build web
+    - flutter build web --dart-define=API_BASE_URL=http://localhost:8080/api
   artifacts:
     paths:
       - frontend/app/build/web/
@@ -40,3 +41,22 @@ vm_smoke:
   script:
     - hostname
     - curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8080/api/health
+
+deploy_demo:
+  stage: deploy
+  tags:
+    - linux-deploy
+  needs:
+    - job: backend_build
+      artifacts: false
+    - job: frontend_build
+      artifacts: true
+  resource_group: demo-vm
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "feature/llm-summary-phase1"'
+      when: manual
+      allow_failure: true
+    - when: never
+  script:
+    - test -f frontend/app/build/web/index.html
+    - sudo -n /usr/local/sbin/diaetgurken-deploy
