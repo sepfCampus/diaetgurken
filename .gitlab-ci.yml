@@ -6,11 +6,13 @@ stages:
 backend_build:
   stage: build
   tags:
-    - windows-local
+    - linux-deploy
   variables:
     DATABASE_URL: "postgresql://build:build@localhost:5432/build"
     PUPPETEER_SKIP_DOWNLOAD: "true"
   script:
+    - node --version
+    - npm --version
     - cd backend
     - npm ci
     - npx prisma generate
@@ -18,11 +20,13 @@ backend_build:
 frontend_build:
   stage: build
   tags:
-    - windows-local
+    - linux-deploy
   script:
+    - 'test -x "$HOME/flutter/bin/flutter"'
+    - '"$HOME/flutter/bin/flutter" --version'
     - cd frontend/app
-    - flutter pub get
-    - flutter build web --dart-define=API_BASE_URL=http://localhost:8080/api
+    - '"$HOME/flutter/bin/flutter" pub get'
+    - '"$HOME/flutter/bin/flutter" build web --dart-define=API_BASE_URL=http://localhost:8080/api'
   artifacts:
     paths:
       - frontend/app/build/web/
