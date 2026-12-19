@@ -26,7 +26,7 @@ frontend_build:
     - '"$HOME/flutter/bin/flutter" --version'
     - cd frontend/app
     - '"$HOME/flutter/bin/flutter" pub get'
-    - '"$HOME/flutter/bin/flutter" build web --dart-define=API_BASE_URL=http://localhost:8080/api'
+    - '"$HOME/flutter/bin/flutter" build web --dart-define=API_BASE_URL=/api'
   artifacts:
     paths:
       - frontend/app/build/web/

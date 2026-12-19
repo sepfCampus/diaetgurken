@@ -26,7 +26,7 @@ class SessionApiClient implements ApiClient
     }
   }
 
-  Uri _buildUri(String path) => Uri.parse('$baseUrl$path');
+  Uri _buildUri(String path) => Uri.base.resolve('$baseUrl$path');
 
   Future<Map<String, String>> _headers() async
   {

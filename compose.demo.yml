@@ -1,6 +1,6 @@
 name: diaetgurken-demo
 
-# Private demonstration deployment. Open the web UI through an SSH port forward.
+# Private demonstration deployment. Accessible via SSH port forward or the VM's campus-network IP.
 services:
   postgres:
     image: postgres:16
@@ -12,7 +12,7 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U diaetgurken -d diaetgurken"]
+      test: [ "CMD-SHELL", "pg_isready -U diaetgurken -d diaetgurken" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -41,6 +41,7 @@ services:
       - backend
     ports:
       - "127.0.0.1:8080:80"
+      - "10.11.24.136:8080:80"
     volumes:
       - ./frontend/app/build/web:/usr/share/nginx/html:ro
       - ./deploy/nginx.demo.conf:/etc/nginx/conf.d/default.conf:ro
