@@ -64,3 +64,4 @@ deploy_demo:
   script:
     - test -f frontend/app/build/web/index.html
     - sudo -n /usr/local/sbin/diaetgurken-deploy
+    - curl --fail --silent --show-error --max-time 10 http://10.11.24.136:8080/api/health
