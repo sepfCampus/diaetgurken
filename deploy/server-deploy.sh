@@ -49,8 +49,16 @@ install -d -o flo -g flo "$app_dir/deploy/ki-tunnel"
 install -o flo -g flo -m 0644 "$source_dir/compose.demo.yml" "$compose_file"
 install -o flo -g flo -m 0644 "$source_dir/deploy/ki-tunnel/Dockerfile" \
     "$app_dir/deploy/ki-tunnel/Dockerfile"
-install -o flo -g flo -m 0644 "$source_dir/deploy/nginx.ki-proxy.conf" \
-    "$app_dir/deploy/nginx.ki-proxy.conf"
+proxy_conf="$app_dir/deploy/nginx.ki-proxy.conf"
+if [[ -d "$proxy_conf" ]]; then
+    # Docker creates a directory for a bind source that does not exist yet.
+    # Keep its contents for inspection, then put the real file at this path.
+    misplaced_dir="${proxy_conf}.directory-$(date -u +%Y%m%dT%H%M%SZ)-$$"
+    mv -T -- "$proxy_conf" "$misplaced_dir"
+    echo "Moved misplaced proxy directory to: $misplaced_dir"
+fi
+install -T -o flo -g flo -m 0644 "$source_dir/deploy/nginx.ki-proxy.conf" \
+    "$proxy_conf"
 
 cd "$app_dir"
 docker compose --env-file "$env_file" -f "$compose_file" up -d --build

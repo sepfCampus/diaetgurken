@@ -68,3 +68,8 @@ Wenn die Anfrage fehlschlägt, zuerst die Logs von `ki-tunnel` und `ki-proxy`
 prüfen. Ein interaktiver Tunnel auf dem VM-Host ist für Docker nicht nötig und
 kann mit `Strg+C` beendet werden. Bei einem Neustart der VM startet Docker
 beide Dienste erneut.
+
+Falls Docker die Proxy-Konfiguration vor der Datei als Verzeichnis angelegt hat,
+sichert das Deploy-Skript dieses Verzeichnis mit dem Suffix `.directory-...`
+und installiert die Konfiguration anschließend als Datei. Der Sicherungspfad
+steht im Deploy-Log.
