@@ -62,6 +62,10 @@ install -T -o flo -g flo -m 0644 "$source_dir/deploy/nginx.ki-proxy.conf" \
 
 cd "$app_dir"
 docker compose --env-file "$env_file" -f "$compose_file" up -d --build
+# The web Nginx resolves backend when it starts. Refresh that address after a
+# backend container replacement, even when the web image/config is unchanged.
+docker compose --env-file "$env_file" -f "$compose_file" \
+    up -d --no-deps --force-recreate web
 
 for attempt in $(seq 1 12); do
     if curl --fail --silent --show-error --max-time 10 \
