@@ -16,6 +16,7 @@ fi
 for path in "$env_file" "$compose_file" \
     "$source_dir/compose.demo.yml" \
     "$source_dir/deploy/ki-tunnel/Dockerfile" \
+    "$source_dir/deploy/nginx.demo.conf" \
     "$source_dir/deploy/nginx.ki-proxy.conf" \
     "$source_dir/backend/Dockerfile" \
     "$source_dir/frontend/app/build/web/index.html"; do
@@ -49,6 +50,8 @@ install -d -o flo -g flo "$app_dir/deploy/ki-tunnel"
 install -o flo -g flo -m 0644 "$source_dir/compose.demo.yml" "$compose_file"
 install -o flo -g flo -m 0644 "$source_dir/deploy/ki-tunnel/Dockerfile" \
     "$app_dir/deploy/ki-tunnel/Dockerfile"
+install -T -o flo -g flo -m 0644 "$source_dir/deploy/nginx.demo.conf" \
+    "$app_dir/deploy/nginx.demo.conf"
 proxy_conf="$app_dir/deploy/nginx.ki-proxy.conf"
 if [[ -d "$proxy_conf" ]]; then
     # Docker creates a directory for a bind source that does not exist yet.

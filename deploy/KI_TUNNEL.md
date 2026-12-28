@@ -64,6 +64,11 @@ private Schlüssel muss für andere Benutzer gesperrt sein, zum Beispiel Modus
    Danach eine Zusammenfassung mit synthetischen Testdaten in der App erzeugen
    und in der Antwort `metadata.provider=ollama` sowie den Modellnamen prüfen.
 
+Der Web-Proxy wartet bis zu 180 Sekunden auf eine API-Antwort; das ist länger
+als das standardmäßige Ollama-Limit von 120 Sekunden im Backend. Bei einem
+HTTP-504-Fehler zuerst die Backend- und Web-Logs sowie die tatsächliche
+Antwortzeit prüfen.
+
 Wenn die Anfrage fehlschlägt, zuerst die Logs von `ki-tunnel` und `ki-proxy`
 prüfen. Ein interaktiver Tunnel auf dem VM-Host ist für Docker nicht nötig und
 kann mit `Strg+C` beendet werden. Bei einem Neustart der VM startet Docker
