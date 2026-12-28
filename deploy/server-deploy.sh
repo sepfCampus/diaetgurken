@@ -14,6 +14,8 @@ if [[ "$(id -u)" -ne 0 || "$source_dir" == "$app_dir" ]]; then
 fi
 
 for path in "$env_file" "$compose_file" \
+    "$source_dir/compose.demo.yml" \
+    "$source_dir/deploy/ki-tunnel/Dockerfile" \
     "$source_dir/backend/Dockerfile" \
     "$source_dir/frontend/app/build/web/index.html"; do
     if [[ ! -f "$path" ]]; then
@@ -41,6 +43,11 @@ rsync -a --delete --chown=flo:flo \
     "$source_dir/backend/" "$app_dir/backend/"
 rsync -a --delete --chown=flo:flo \
     "$source_dir/frontend/app/build/web/" "$app_dir/frontend/app/build/web/"
+
+install -d -o flo -g flo "$app_dir/deploy/ki-tunnel"
+install -o flo -g flo -m 0644 "$source_dir/compose.demo.yml" "$compose_file"
+install -o flo -g flo -m 0644 "$source_dir/deploy/ki-tunnel/Dockerfile" \
+    "$app_dir/deploy/ki-tunnel/Dockerfile"
 
 cd "$app_dir"
 docker compose --env-file "$env_file" -f "$compose_file" up -d --build

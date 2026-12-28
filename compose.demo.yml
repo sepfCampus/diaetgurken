@@ -34,6 +34,20 @@ services:
       OLLAMA_TIMEOUT_MS: ${OLLAMA_TIMEOUT_MS:-120000}
     command: sh -c "npx prisma migrate deploy && npm start"
 
+  ki-tunnel:
+    profiles:
+      - ki-tunnel
+    build: ./deploy/ki-tunnel
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - /home/flo/.ssh/diaetgurken_ki:/run/secrets/ki_ssh_key:ro
+      - /home/flo/.ssh/known_hosts:/run/secrets/known_hosts:ro
+
   web:
     image: nginx:stable-alpine
     restart: unless-stopped
