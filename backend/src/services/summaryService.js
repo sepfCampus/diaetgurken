@@ -2,6 +2,7 @@ const klientenAkteRepository = require("../repositories/prisma/klientenAkteRepos
 const gespraechRepository = require("../repositories/prisma/gespraechRepositoryPrisma");
 const ApiError = require("../utils/ApiError");
 const createProvider = require("./summary/providerFactory");
+const summaryInputForConversation = require("./summary/summaryInputMapper");
 const validateSummary = require("./summary/validateSummary");
 const ProviderError = require("./summary/providers/ProviderError");
 
@@ -34,15 +35,7 @@ function createSummaryService({
             throw new ApiError(422, "Keine Gespräche vorhanden");
         }
 
-        const documentation = gespraeche.map(gespraech => ({
-            id: gespraech.id,
-            datum: gespraech.datum.toISOString().slice(0, 10),
-            assessment: gespraech.assessment,
-            diagnosen: gespraech.diagnosen,
-            ziele: gespraech.ziele,
-            outcome: gespraech.outcome,
-            notizen: gespraech.notizen,
-        }));
+        const documentation = gespraeche.map(summaryInputForConversation);
 
         const selectedProvider = provider || createProvider();
         let generated;

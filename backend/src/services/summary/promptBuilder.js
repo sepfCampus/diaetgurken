@@ -1,4 +1,4 @@
-const PROMPT_VERSION = "summary-v2";
+const PROMPT_VERSION = "summary-v3";
 
 const SYSTEM_PROMPT = [
     "Du unterstützt eine diätologische Fachperson bei der Sichtung dokumentierter Gespräche.",
