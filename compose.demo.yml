@@ -48,6 +48,16 @@ services:
       - /home/flo/.ssh/diaetgurken_ki:/run/secrets/ki_ssh_key:ro
       - /home/flo/.ssh/known_hosts:/run/secrets/known_hosts:ro
 
+  ki-proxy:
+    profiles:
+      - ki-tunnel
+    image: nginx:stable-alpine
+    restart: unless-stopped
+    depends_on:
+      - ki-tunnel
+    volumes:
+      - ./deploy/nginx.ki-proxy.conf:/etc/nginx/conf.d/default.conf:ro
+
   web:
     image: nginx:stable-alpine
     restart: unless-stopped

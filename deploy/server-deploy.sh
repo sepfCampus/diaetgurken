@@ -16,6 +16,7 @@ fi
 for path in "$env_file" "$compose_file" \
     "$source_dir/compose.demo.yml" \
     "$source_dir/deploy/ki-tunnel/Dockerfile" \
+    "$source_dir/deploy/nginx.ki-proxy.conf" \
     "$source_dir/backend/Dockerfile" \
     "$source_dir/frontend/app/build/web/index.html"; do
     if [[ ! -f "$path" ]]; then
@@ -48,6 +49,8 @@ install -d -o flo -g flo "$app_dir/deploy/ki-tunnel"
 install -o flo -g flo -m 0644 "$source_dir/compose.demo.yml" "$compose_file"
 install -o flo -g flo -m 0644 "$source_dir/deploy/ki-tunnel/Dockerfile" \
     "$app_dir/deploy/ki-tunnel/Dockerfile"
+install -o flo -g flo -m 0644 "$source_dir/deploy/nginx.ki-proxy.conf" \
+    "$app_dir/deploy/nginx.ki-proxy.conf"
 
 cd "$app_dir"
 docker compose --env-file "$env_file" -f "$compose_file" up -d --build
